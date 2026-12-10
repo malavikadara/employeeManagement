@@ -11,7 +11,14 @@ api.interceptors.request.use((config) => {
 });
 
 export async function login(username, password) {
-  const response = await api.post("/token/", { username, password });
+  // Encode string to ASCII base64
+  const encodedPassword = btoa(unescape(encodeURIComponent(password)));
+
+  const response = await api.post("/token/", {
+    username,
+    password: encodedPassword,
+  });
+
   localStorage.setItem("access", response.data.access);
   localStorage.setItem("refresh", response.data.refresh);
   return response.data;

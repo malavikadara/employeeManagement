@@ -58,8 +58,10 @@ export default function App() {
     try {
       await login(username, password);
       setAuthenticated(true);
+      setPassword("");
     } catch {
       setError("Login failed. Check your username and password.");
+      setPassword("");
     }
   }
 
@@ -82,7 +84,13 @@ export default function App() {
           <p>Sign in with your Django superuser account.</p>
           {error && <div className="error">{error}</div>}
           <label>Username<input value={username} onChange={e => setUsername(e.target.value)} required /></label>
-          <label>Password<input type="password" value={password} onChange={e => setPassword(e.target.value)} required /></label>
+          <label>Password<input
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            required
+          /></label>
           <button className="primary full">Sign in</button>
         </form>
       </main>

@@ -4,8 +4,6 @@ import api from "./api";
 const emptyLeave = {
   employee: "",
   leave_type: "ANNUAL",
-  start_date: new Date().toISOString().slice(0, 10),
-  end_date: new Date().toISOString().slice(0, 10),
   reason: "",
 };
 

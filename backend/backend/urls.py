@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.urls import path,include
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from employees.auth import CustomTokenObtainPairView
 from employees.views import (
     DepartmentViewSet, EmployeeViewSet, ProjectViewSet,
     AllocationViewSet, SkillViewSet, EmployeeSkillViewSet,
@@ -38,7 +39,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/',include(router.urls)),
     path('api/dashboard/', dashboard ,name="dashboard"),
-    path('api/token/',TokenObtainPairView.as_view(),name="TokenObtainPairView"),
+    # path('api/token/',TokenObtainPairView.as_view(),name="TokenObtainPairView"),
+    path('api/token/', CustomTokenObtainPairView.as_view(), name="token_obtain_pair"),
     path('api/token/refresh/',TokenRefreshView.as_view(),name="TokenRefreshView"),
 
   ]
