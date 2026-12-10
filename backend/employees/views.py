@@ -16,7 +16,7 @@ from django.db.models import Count
 class DepartmentViewSet(viewsets.ModelViewSet):
     queryset = Department.objects.annotate(
         employee_count=Count("employees")
-    )
+    ).order_by("id")
     serializer_class = DepartmentSerializer
 
 class EmployeeViewSet(viewsets.ModelViewSet):
