@@ -48,6 +48,21 @@ export default function App() {
     }
   }
 
+  async function refreshEmployees() {
+    try {
+      const [empRes, dashRes, deptRes] = await Promise.all([
+        api.get("/employees/", { params: search ? { search } : {} }),
+        api.get("/dashboard/"),
+        api.get("/departments/"),
+      ]);
+      setEmployees(empRes.data.results ?? empRes.data);
+      setDashboard(dashRes.data);
+      setDepartments(deptRes.data.results ?? deptRes.data);
+    } catch (err) {
+      setError(err.response?.data?.detail || "Unable to refresh employee data.");
+    }
+  }
+
   useEffect(() => {
     if (authenticated) loadData();
   }, [authenticated, search]);
@@ -134,7 +149,7 @@ export default function App() {
           search={search}
           setSearch={setSearch}
           loading={loading}
-          onRefresh={loadData}
+          onRefresh={refreshEmployees}
           onError={setError}
         />
       )}
